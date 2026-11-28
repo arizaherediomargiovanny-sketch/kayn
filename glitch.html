@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Glitch</title><style>
+html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}
+svg{display:block;width:100%;height:100%;color:var(--c,#fff)}
+</style></head><body>
+<svg viewBox="-24 -30 331 356" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="g" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+<rect id="gh" width="283" height="305" fill="none" stroke="currentColor" stroke-width="2" opacity="0"/>
+<rect width="283" height="305" fill="none" stroke="currentColor" stroke-width="5" filter="url(#g)" opacity=".5"/>
+<rect id="m" width="283" height="305" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<g id="z" fill="currentColor"></g>
+</svg>
+<script>
+var c=new URLSearchParams(location.search).get('color');if(c)document.documentElement.style.setProperty('--c','#'+c);
+var W=283,H=305,z=document.getElementById('z'),gh=document.getElementById('gh'),m=document.getElementById('m');
+function r(a,b){return a+Math.random()*(b-a)}
+function tick(){
+  var h='',n=Math.random()<.35?Math.floor(r(1,6)):0;
+  for(var i=0;i<n;i++){var side=Math.floor(r(0,4)),L=r(10,70),o=r(-9,9),w=r(1.5,4);
+    if(side==0)h+='<rect x="'+r(0,W-L)+'" y="'+(o-w/2)+'" width="'+L+'" height="'+w+'"/>';
+    else if(side==1)h+='<rect x="'+(W+o-w/2)+'" y="'+r(0,H-L)+'" width="'+w+'" height="'+L+'"/>';
+    else if(side==2)h+='<rect x="'+r(0,W-L)+'" y="'+(H+o-w/2)+'" width="'+L+'" height="'+w+'"/>';
+    else h+='<rect x="'+(o-w/2)+'" y="'+r(0,H-L)+'" width="'+w+'" height="'+L+'"/>';}
+  z.innerHTML=h;
+  if(Math.random()<.18){gh.setAttribute('transform','translate('+r(-6,6)+','+r(-4,4)+')');gh.setAttribute('opacity',r(.3,.7));m.setAttribute('transform','translate('+r(-2,2)+',0)')}
+  else{gh.setAttribute('opacity',0);m.removeAttribute('transform')}
+  setTimeout(tick,r(50,160));
+}
+tick();
+</script>
+</body></html>
