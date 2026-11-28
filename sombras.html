@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Sombras</title></head><body>
+<script src="base.js"></script>
+<script>
+/* Sombras: humo oscuro que brota del borde y se enrosca, con un filo de luz violeta. ?color=hex */
+var C=COL('9d5cff'),P=[];
+var dark=sprite(32,[[0,'rgba(12,4,22,.9)'],[.5,'rgba(18,6,34,.45)'],[1,'rgba(10,0,20,0)']]);
+var lit=sprite(32,[[0,rgba(C,.55)],[.45,rgba(C,.18)],[1,rgba(C,0)]]);
+function emit(){var d=Math.random()*PER,p=pt(d,1);P.push({x:p[0],y:p[1],nx:p[2],ny:p[3],vx:p[2]*(8+Math.random()*10),vy:p[3]*(8+Math.random()*10)-4,l:0,m:1.4+Math.random()*1.4,s:3+Math.random()*4,lit:Math.random()<.5,seed:Math.random()*100})}
+loop(function(t,dt){
+  for(var i=0;i<7;i++)emit();
+  for(var i=P.length-1;i>=0;i--){var p=P[i];p.l+=dt;if(p.l>p.m){P.splice(i,1);continue}
+    var a=n2(p.x*.04+p.seed,t*.6)*6.28*2;p.vx+=Math.cos(a)*22*dt;p.vy+=Math.sin(a)*22*dt-6*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+    var k=p.l/p.m,al=Math.sin(k*PI),s=p.s+k*16;
+    X.globalCompositeOperation=p.lit?'lighter':'source-over';X.globalAlpha=al*(p.lit?.75:.6);X.drawImage(p.lit?lit:dark,p.x-s,p.y-s,s*2,s*2)}
+  X.globalCompositeOperation='source-over';
+  X.globalAlpha=1;X.lineWidth=6;X.strokeStyle='rgba(8,2,16,.85)';ring(2);X.stroke();
+  var fl=.75+.25*n1(t*6);X.globalCompositeOperation='lighter';
+  X.globalAlpha=.25*fl;X.lineWidth=8;X.strokeStyle=C;ring(0);X.stroke();
+  X.globalAlpha=.9*fl;X.lineWidth=1.4;ring(0);X.stroke();
+});
+</script></body></html>
