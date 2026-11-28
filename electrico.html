@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Electrico</title><style>
+html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}
+svg{display:block;width:100%;height:100%;color:var(--c,#fff)}
+</style></head><body>
+<svg viewBox="-24 -30 331 356" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="g" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+<rect width="283" height="305" fill="none" stroke="currentColor" stroke-opacity=".3" stroke-width="1"/>
+<path id="a" fill="none" stroke="currentColor" stroke-width="6" filter="url(#g)" opacity=".8"/>
+<path id="b" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+<path id="c2" fill="none" stroke="currentColor" stroke-width=".8" opacity=".6"/>
+</svg>
+<script>
+var c=new URLSearchParams(location.search).get('color');if(c)document.documentElement.style.setProperty('--c','#'+c);
+var W=283,H=305,PER=2*(W+H);
+function at(d){d=((d%PER)+PER)%PER;if(d<W)return[d,0,0,-1];d-=W;if(d<H)return[W,d,1,0];d-=H;if(d<W)return[W-d,H,0,1];d-=W;return[0,H-d,-1,0]}
+function bolt(amp){var s='',hot=Math.random()*PER;
+for(var d=0;d<=PER;d+=7){var a=at(d),dist=Math.min(Math.abs(d-hot),PER-Math.abs(d-hot)),k=amp*(1+5*Math.exp(-dist*dist/3000)),j=(Math.random()-.5)*k;
+s+=(d?'L':'M')+(a[0]+a[2]*j).toFixed(1)+','+(a[1]+a[3]*j).toFixed(1)}return s+'Z'}
+var A=document.getElementById('a'),B=document.getElementById('b'),C2=document.getElementById('c2');
+setInterval(function(){var p=bolt(3);A.setAttribute('d',p);B.setAttribute('d',p);C2.setAttribute('d',bolt(5))},60);
+</script>
+</body></html>
