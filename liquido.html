@@ -1,0 +1,39 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Metal liquido</title><style>
+html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}svg{display:block;width:100%;height:100%}
+</style></head><body>
+<!-- Metal líquido: un aro de cromo que se derrite y ondula como mercurio. ?color=hex tiñe los reflejos -->
+<svg viewBox="-24 -30 331 356" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="chrome" gradientUnits="userSpaceOnUse" x1="-20" y1="0" x2="303" y2="0">
+<stop offset="0" stop-color="#ffffff"/><stop offset=".18" stop-color="#6c7088"/><stop offset=".32" stop-color="#ffffff"/>
+<stop offset=".5" stop-color="#2a2c3a"/><stop offset=".62" class="tint" stop-color="#c9b8ff"/><stop offset=".8" stop-color="#ffffff"/><stop offset="1" stop-color="#5a5e78"/>
+</linearGradient>
+<filter id="liq" x="-15%" y="-15%" width="130%" height="130%">
+<feTurbulence id="tb" type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="4" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/>
+<feGaussianBlur in="d" stdDeviation="1.2" result="b"/>
+<feComponentTransfer in="b" result="s"><feFuncA type="linear" slope="6" intercept="-2.2"/></feComponentTransfer>
+<feComposite in="s" in2="s" operator="over"/>
+</filter>
+<filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs>
+<g filter="url(#liq)">
+<rect x="-3" y="-3" width="289" height="311" rx="10" fill="none" stroke="url(#chrome)" stroke-width="7"/>
+<circle id="d1" r="5" fill="url(#chrome)"/><circle id="d2" r="4" fill="url(#chrome)"/><circle id="d3" r="3.5" fill="url(#chrome)"/>
+</g>
+<rect x="-3" y="-3" width="289" height="311" rx="10" fill="none" stroke="#c9b8ff" class="tintS" stroke-width="8" opacity=".18" filter="url(#glow)"/>
+<rect x="0" y="0" width="283" height="305" rx="6" fill="none" stroke="#ffffff" stroke-opacity=".8" stroke-width="1"/>
+</svg>
+<script>
+var q=new URLSearchParams(location.search).get('color');if(q){document.querySelector('.tint').setAttribute('stop-color','#'+q);document.querySelector('.tintS').setAttribute('stroke','#'+q)}
+var tb=document.getElementById('tb'),g=document.getElementById('chrome'),D=[document.getElementById('d1'),document.getElementById('d2'),document.getElementById('d3')];
+var W=283,H=305,PER=2*(W+H);
+function at(d){d=((d%PER)+PER)%PER;if(d<W)return[d,-3];d-=W;if(d<H)return[W+3,d];d-=H;if(d<W)return[W-d,H+3];d-=W;return[-3,H-d]}
+function f(ms){var t=ms/1000;
+  tb.setAttribute('baseFrequency',(0.016+0.005*Math.sin(t*.9)).toFixed(4)+' '+(0.019+0.005*Math.cos(t*.7)).toFixed(4));
+  g.setAttribute('gradientTransform','rotate('+(t*30%360)+' 141.5 152.5)');
+  D.forEach(function(c,i){var p=at(t*(60+i*25)+i*400);c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1])});
+  requestAnimationFrame(f)}
+requestAnimationFrame(f);
+</script>
+</body></html>
