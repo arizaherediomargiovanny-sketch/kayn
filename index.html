@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Marco webcam</title>
+<style>
+html,body{margin:0;width:1920px;height:1080px;background:transparent;overflow:hidden}
+#f{position:absolute;left:1236px;top:724px}
+.glow{animation:b 4s ease-in-out infinite}.fl{animation:k 9s linear infinite}
+@keyframes b{0%,100%{opacity:1}50%{opacity:.6}}
+@keyframes k{0%,93%,95%,97%,100%{opacity:1}94%{opacity:.35}96%{opacity:.7}}
+</style></head><body>
+<svg id="f" xmlns="http://www.w3.org/2000/svg" width="331" height="356" viewBox="-24 -30 331 356">
+<defs>
+<clipPath id="band"><path clip-rule="evenodd" d="M-18,-18H301V323H-18Z M0,0V305H283V0Z"/></clipPath>
+<radialGradient id="l" cx=".5" cy=".5" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<filter id="g1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+<filter id="g2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<rect x="-18" y="-18" width="319" height="341" fill="none" stroke="#000" stroke-opacity=".7" stroke-width="6" filter="url(#sh)"/>
+<g clip-path="url(#band)"><rect x="-18" y="-18" width="319" height="341" fill="#060606"/><g id="s"></g><rect x="-18" y="-18" width="319" height="341" fill="url(#l)"/></g>
+<rect x="-18" y="-18" width="319" height="341" fill="none" stroke="#000" stroke-width="1.5"/>
+<rect x="-17" y="-17" width="317" height="339" fill="none" stroke="#fff" stroke-opacity=".12"/>
+<g class="fl">
+<rect class="glow" width="283" height="305" fill="none" stroke="#fff" stroke-width="7" stroke-opacity=".55" filter="url(#g2)"/>
+<rect class="glow" width="283" height="305" fill="none" stroke="#fff" stroke-width="4" stroke-opacity=".8" filter="url(#g1)"/>
+<rect width="283" height="305" fill="none" stroke="#fff" stroke-width="2"/>
+</g></svg>
+<script>
+var q=7;function R(){q=(q*16807)%2147483647;return q/2147483647}
+var W=283,H=305,B=18,h='',P=Math.PI;
+for(var i=0;i<520;i++){var s=Math.floor(R()*4),x,y;
+if(s==0){x=-B+R()*(W+2*B);y=-B+R()*B}else if(s==1){x=-B+R()*(W+2*B);y=H+R()*B}
+else if(s==2){x=-B+R()*B;y=R()*H}else{x=W+R()*B;y=R()*H}
+var n=3+Math.floor(R()*2),L=6+R()*20,a0=R()*P*2,p=[];
+for(var k=0;k<n;k++){var a=a0+k*2*P/n+(R()-.5)*1.1,r=k?L*(.2+R()*.45):L;p.push((x+Math.cos(a)*r).toFixed(1)+','+(y+Math.sin(a)*r).toFixed(1))}
+var g=14+Math.floor(R()*60);if(R()<.07)g=110+Math.floor(R()*70);
+h+='<polygon points="'+p.join(' ')+'" fill="rgb('+g+','+g+','+g+')" fill-opacity="'+(.55+R()*.45).toFixed(2)+'" stroke="#bfbfbf" stroke-opacity="'+(.08+R()*.35).toFixed(2)+'" stroke-width=".5"/>'}
+document.getElementById('s').innerHTML=h;
+</script>
+</body></html>
