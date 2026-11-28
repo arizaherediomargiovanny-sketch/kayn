@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Dualidad Kayn</title></head><body>
+<script src="base.js"></script>
+<script>
+/* Dualidad de Kayn: la energía de Rhaast (roja) y la del Asesino de las Sombras (azul) se persiguen y chocan entre chispas. */
+var RED='#ff2a44',BLUE='#3f7bff',sp=[];
+var spark=sprite(12,[[0,'rgba(255,255,255,1)'],[.3,'rgba(255,235,220,.8)'],[1,'rgba(255,200,200,0)']]);
+var flareR=sprite(40,[[0,'rgba(255,255,255,.95)'],[.25,'rgba(255,90,110,.55)'],[1,'rgba(255,40,70,0)']]);
+var flareB=sprite(40,[[0,'rgba(255,255,255,.95)'],[.25,'rgba(110,150,255,.55)'],[1,'rgba(60,110,255,0)']]);
+function strand(d0,len,col,t,k){X.strokeStyle=col;X.beginPath();
+  for(var s=0;s<=len;s+=4){var d=d0+s,fade=Math.min(1,s/30,(len-s)/30),o=1.5+fade*(5*n2(d*.06+k*7,t*2.4+k*3)-1),p=pt(d,o);s?X.lineTo(p[0],p[1]):X.moveTo(p[0],p[1])}X.stroke()}
+loop(function(t,dt){
+  var rot=t*38,split=PER*(.5+.16*Math.sin(t*.45)),a=rot,b=rot+split;
+  X.globalAlpha=.5;X.lineWidth=7;X.strokeStyle='rgba(0,0,0,.6)';ring(2);X.stroke();
+  X.globalCompositeOperation='lighter';X.lineCap='round';X.lineJoin='round';
+  for(var k=0;k<3;k++){
+    X.globalAlpha=.16;X.lineWidth=9;strand(a,split,RED,t,k);strand(b,PER-split,BLUE,t,k+5);
+    X.globalAlpha=.75;X.lineWidth=1.3;strand(a,split,RED,t,k);strand(b,PER-split,BLUE,t,k+5);
+  }
+  [a,b].forEach(function(d,idx){var p=pt(d,2),f=26+8*Math.sin(t*23+idx)+6*Math.random();
+    X.globalAlpha=1;X.drawImage(idx?flareB:flareR,p[0]-f,p[1]-f,f*2,f*2);X.drawImage(idx?flareR:flareB,p[0]-f*.6,p[1]-f*.6,f*1.2,f*1.2);
+    for(var i=0;i<3;i++){var ang=Math.random()*6.28,v=30+Math.random()*90;sp.push({x:p[0],y:p[1],vx:Math.cos(ang)*v+p[2]*40,vy:Math.sin(ang)*v+p[3]*40,l:0,m:.3+Math.random()*.5})}});
+  for(var i=sp.length-1;i>=0;i--){var s=sp[i];s.l+=dt;if(s.l>s.m){sp.splice(i,1);continue}s.vx*=.94;s.vy*=.94;s.x+=s.vx*dt;s.y+=s.vy*dt;
+    var k2=1-s.l/s.m;X.globalAlpha=k2;X.drawImage(spark,s.x-3*k2-1,s.y-3*k2-1,6*k2+2,6*k2+2)}
+});
+</script></body></html>
