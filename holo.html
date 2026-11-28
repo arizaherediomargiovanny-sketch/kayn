@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Holografico</title></head><body>
+<script src="base.js"></script>
+<script>
+/* Holográfico: borde de cristal iridiscente con un arcoíris suave que gira y un destello que lo recorre. */
+var cx=W/2,cy=H/2;
+function seg(o,w,al,fn){var prev=pt(0,o);for(var d=4;d<=PER+4;d+=4){var p=pt(d,o);X.strokeStyle=fn(p,d);X.globalAlpha=al;X.lineWidth=w;X.beginPath();X.moveTo(prev[0],prev[1]);X.lineTo(p[0],p[1]);X.stroke();prev=p}}
+loop(function(t){
+  X.lineCap='round';
+  X.globalAlpha=.55;X.lineWidth=12;X.strokeStyle='rgba(10,10,18,.6)';ring(4);X.stroke();
+  X.globalCompositeOperation='lighter';
+  var rot=t*55,sheen=(t*210)%(PER+300)-150;
+  function col(p,d){var ang=Math.atan2(p[1]-cy,p[0]-cx)*180/PI;return 'hsl('+((ang+rot)%360+360)%360+',90%,72%)'}
+  seg(4,11,.12,col);seg(4,4.5,.55,col);
+  seg(11,1,.5,function(p){var ang=Math.atan2(p[1]-cy,p[0]-cx)*180/PI;return 'hsl('+((-ang+rot*1.6)%360+360)%360+',90%,75%)'});
+  for(var i=0;i<26;i++){var d=sheen+i*3,k=Math.sin(i/26*PI);var p=pt(d,4),q=pt(d+3,4);X.globalAlpha=k*.9;X.lineWidth=4.5;X.strokeStyle='#fff';X.beginPath();X.moveTo(p[0],p[1]);X.lineTo(q[0],q[1]);X.stroke()}
+  X.globalCompositeOperation='source-over';X.globalAlpha=.9;X.lineWidth=1;X.strokeStyle='#ffffff';ring(1);X.stroke();
+});
+</script></body></html>
