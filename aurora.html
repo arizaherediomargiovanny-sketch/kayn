@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Aurora</title></head><body>
+<script src="base.js"></script>
+<script>
+/* Aurora boreal: cortinas de luz que ondulan alrededor de la cámara. ?hue=0..360 desplaza la paleta */
+var SH=+(Q.get('hue')||0);
+function hue(d,t,k){return (SH+150+70*Math.sin(d*.0045+t*.35+k*1.7)+k*45)%360}
+loop(function(t){
+  X.globalCompositeOperation='lighter';X.lineCap='round';
+  for(var k=0;k<3;k++){
+    var pts=[];
+    for(var d=0;d<=PER+6;d+=6){var o=3+15*n2(d*.011+k*9.3,t*.28+k*4)*(.55+.45*Math.sin(d*.009-t*.7+k*2.1));pts.push([d,o])}
+    for(var i=1;i<pts.length;i++){
+      var a=pts[i-1],b=pts[i],p=pt(a[0],a[1]),q=pt(b[0],b[1]),h=hue(a[0],t,k);
+      X.strokeStyle='hsl('+h+',95%,62%)';
+      X.globalAlpha=.10;X.lineWidth=10;X.beginPath();X.moveTo(p[0],p[1]);X.lineTo(q[0],q[1]);X.stroke();
+      X.globalAlpha=.55;X.lineWidth=1.6;X.beginPath();X.moveTo(p[0],p[1]);X.lineTo(q[0],q[1]);X.stroke();
+      if(i%4==0){var r0=pt(a[0],2),r1=pt(a[0],a[1]*1.35+2);X.globalAlpha=.07+.06*n1(a[0]*.2+t*3);X.lineWidth=2.2;X.beginPath();X.moveTo(r0[0],r0[1]);X.lineTo(r1[0],r1[1]);X.stroke()}
+    }
+  }
+  X.globalCompositeOperation='source-over';X.globalAlpha=.85;X.lineWidth=1.4;X.strokeStyle='#ffffff';ring(1);X.stroke();
+});
+</script></body></html>
