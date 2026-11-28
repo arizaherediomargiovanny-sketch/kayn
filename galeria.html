@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Galería de bordes</title><style>
+body{margin:0;background:#0e0f14;color:#ecebf2;font-family:Segoe UI,system-ui,sans-serif;padding:28px}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:15px;margin:34px 0 12px;color:#a9a7b8;font-weight:600}
+p{margin:0 0 6px;color:#9c9aac;font-size:14px;max-width:900px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.c{background:#181a22;border:1px solid #262936;border-radius:12px;padding:14px}
+.c b{display:block;font-size:15px}.c i{display:block;font-style:normal;color:#8f8da0;font-size:12.5px;margin:3px 0 10px;min-height:32px}
+.v{border-radius:8px;aspect-ratio:331/356;overflow:hidden;background:radial-gradient(circle at 30% 25%,#3b4a6b,#1b2233 60%,#11151f)}
+iframe{border:0;width:100%;height:100%;background:transparent}
+code{display:block;margin-top:10px;font-size:11px;color:#c3c1d4;word-break:break-all;background:#0f1016;padding:7px 8px;border-radius:6px;user-select:all}
+</style></head><body>
+<h1>Bordes animados para tu cámara</h1>
+<p>Haz clic en la URL para seleccionarla, cópiala y pégala en OBS → Fuente de navegador (ancho 331, alto 356). Colócala encima de tu cámara.</p>
+<p>Extras: <b>?color=ff3355</b> cambia el color donde se indica · <b>?hue=210</b> cambia la paleta en Fuego y Aurora.</p>
+<h2>NUEVOS · Premium</h2><div class="g" id="a"></div>
+<h2>Anteriores</h2><div class="g" id="b"></div>
+<script>
+var A=[['dualidad.html','Dualidad de Kayn','Rhaast (rojo) y la Sombra (azul) se persiguen por el borde y chocan entre chispas.'],
+['aurora.html','Aurora boreal','Cortinas de luz verde, azul y violeta que ondulan sin parar.'],
+['constelacion.html','Constelación','Estrellas que flotan y se conectan; un pulso de luz las va encendiendo.'],
+['sombras.html','Sombras','Humo oscuro que brota del borde con un filo violeta que tiembla.'],
+['fuego.html','Fuego','Llamas que suben por el marco. Prueba ?hue=210 para fuego azul.'],
+['holo.html','Holográfico','Cristal iridiscente con arcoíris que gira y un destello blanco.'],
+['liquido.html','Metal líquido','Un aro de cromo que se derrite y ondula como mercurio.']];
+var B=[['cam.html','Cristales + rayos',''],['pulso.html','Pulso',''],['esquinas.html','Esquinas',''],['marcha.html','Marcha',''],['giro.html','Giro de luz',''],['glitch.html','Glitch',''],['particulas.html','Partículas',''],['electrico.html','Eléctrico',''],['onda.html','Onda','']];
+var base=location.href.replace(/[^\/]*$/,'');
+function fill(id,L){document.getElementById(id).innerHTML=L.map(function(x){return '<div class="c"><b>'+x[1]+'</b><i>'+x[2]+'</i><div class="v"><iframe src="'+x[0]+'"></iframe></div><code>'+base+x[0]+'</code></div>'}).join('')}
+fill('a',A);fill('b',B);
+</script>
+</body></html>
