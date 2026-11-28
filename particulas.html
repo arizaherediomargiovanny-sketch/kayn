@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Particulas</title><style>
+html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}
+svg{display:block;width:100%;height:100%;color:var(--c,#fff)}
+</style></head><body>
+<svg viewBox="-24 -30 331 356" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="g" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="g2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter></defs>
+<rect width="283" height="305" fill="none" stroke="currentColor" stroke-width="6" filter="url(#g2)" opacity=".5"/>
+<rect width="283" height="305" fill="none" stroke="currentColor" stroke-width="2"/>
+<g id="p" fill="currentColor" filter="url(#g)"></g>
+</svg>
+<script>
+var c=new URLSearchParams(location.search).get('color');if(c)document.documentElement.style.setProperty('--c','#'+c);
+var W=283,H=305,PER=2*(W+H),N=70,g=document.getElementById('p'),P=[],ns='http://www.w3.org/2000/svg';
+function at(d){d=((d%PER)+PER)%PER;if(d<W)return[d,0,0,-1];d-=W;if(d<H)return[W,d,1,0];d-=H;if(d<W)return[W-d,H,0,1];d-=W;return[0,H-d,-1,0]}
+function spawn(p){p.d=Math.random()*PER;p.v=(Math.random()<.5?-1:1)*(20+Math.random()*50);p.out=0;p.vo=4+Math.random()*12;p.life=0;p.max=1+Math.random()*2;p.r=.6+Math.random()*1.6}
+for(var i=0;i<N;i++){var e=document.createElementNS(ns,'circle');g.appendChild(e);var p={e:e};spawn(p);p.life=Math.random()*p.max;P.push(p)}
+var last=performance.now();
+function tick(t){var dt=Math.min(.05,(t-last)/1000);last=t;
+for(var i=0;i<N;i++){var p=P[i];p.life+=dt;if(p.life>p.max)spawn(p);p.d+=p.v*dt;p.out+=p.vo*dt*(Math.random()<.5?1:-.4);
+var a=at(p.d),k=p.life/p.max,o=Math.sin(k*Math.PI);
+p.e.setAttribute('cx',a[0]+a[2]*p.out);p.e.setAttribute('cy',a[1]+a[3]*p.out);p.e.setAttribute('r',p.r);p.e.setAttribute('opacity',o)}
+requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+</script>
+</body></html>
