@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Bordes animados</title><style>
+body{margin:0;background:#15171d;color:#e8e8ec;font-family:Segoe UI,system-ui,sans-serif;padding:24px}
+h1{font-size:20px;margin:0 0 4px}p{margin:0 0 20px;color:#9a9caa;font-size:14px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.c{background:#232733;border-radius:10px;padding:12px}
+.c b{display:block;margin-bottom:8px}
+.v{background:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><rect width="20" height="20" fill="%23384055"/><rect width="10" height="10" fill="%232f3647"/><rect x="10" y="10" width="10" height="10" fill="%232f3647"/></svg>');border-radius:6px;aspect-ratio:331/356}
+iframe{border:0;width:100%;height:100%;background:transparent}
+code{display:block;margin-top:8px;font-size:11px;color:#b9bccb;word-break:break-all}
+</style></head><body>
+<h1>Bordes animados para la cámara</h1>
+<p>Copia la URL del que te guste en OBS → Fuente de navegador (ancho 331, alto 356). Para cambiar el color añade <b>?color=8a2be2</b> (cualquier color hex) al final.</p>
+<div class="g" id="g"></div>
+<script>
+var L=[['cam.html','1 · Cristales + rayos'],['pulso.html','2 · Pulso'],['esquinas.html','3 · Esquinas'],['marcha.html','4 · Marcha'],['giro.html','5 · Giro de luz'],['glitch.html','6 · Glitch'],['particulas.html','7 · Partículas'],['electrico.html','8 · Eléctrico'],['onda.html','9 · Onda']];
+var base=location.href.replace(/[^\/]*$/,''),h='';
+L.forEach(function(x){h+='<div class="c"><b>'+x[1]+'</b><div class="v"><iframe src="'+x[0]+'" allowtransparency="true"></iframe></div><code>'+base+x[0]+'</code></div>'});
+document.getElementById('g').innerHTML=h;
+</script>
+</body></html>
