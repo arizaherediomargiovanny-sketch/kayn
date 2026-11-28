@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Onda</title><style>
+html,body{margin:0;width:100%;height:100%;background:transparent;overflow:hidden}
+svg{display:block;width:100%;height:100%;color:var(--c,#fff)}
+</style></head><body>
+<svg viewBox="-24 -30 331 356" xmlns="http://www.w3.org/2000/svg">
+<defs><filter id="g" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></defs>
+<rect width="283" height="305" fill="none" stroke="currentColor" stroke-width="2"/>
+<path id="a" fill="none" stroke="currentColor" stroke-width="4" filter="url(#g)" opacity=".7"/>
+<path id="b" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<path id="c2" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/>
+</svg>
+<script>
+var c=new URLSearchParams(location.search).get('color');if(c)document.documentElement.style.setProperty('--c','#'+c);
+var W=283,H=305,PER=2*(W+H);
+function at(d){d=((d%PER)+PER)%PER;if(d<W)return[d,0,0,-1];d-=W;if(d<H)return[W,d,1,0];d-=H;if(d<W)return[W-d,H,0,1];d-=W;return[0,H-d,-1,0]}
+function wave(t,amp,f,sp,off){var s='';for(var d=0;d<=PER;d+=3){var a=at(d),o=off+amp*(1+Math.sin(d*f-t*sp))/2;
+s+=(d?'L':'M')+(a[0]+a[2]*o).toFixed(1)+','+(a[1]+a[3]*o).toFixed(1)}return s+'Z'}
+var A=document.getElementById('a'),B=document.getElementById('b'),C2=document.getElementById('c2');
+function tick(ms){var t=ms/1000,p=wave(t,9,.0534,3,3);A.setAttribute('d',p);B.setAttribute('d',p);C2.setAttribute('d',wave(t,7,.0374,-2,4));requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+</script>
+</body></html>
